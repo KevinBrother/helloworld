@@ -107,3 +107,7 @@ output
 cmake-build-debug
 
 cache
+
+kss-agent/bin
+kss-agent/data
+kss-agent/sandbox.toml
