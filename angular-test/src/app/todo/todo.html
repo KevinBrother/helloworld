@@ -1,1 +1,29 @@
-<h1>Todo</h1>
+<section class="todo" aria-labelledby="todo-title" lang="zh-CN">
+  <header>
+    <h1 id="todo-title" lang="en">Todo</h1>
+    <p role="status">{{ remaining() }} 项待完成</p>
+  </header>
+
+  <form (ngSubmit)="addTodo()">
+    <label for="todo-draft">新待办</label>
+    <div class="entry">
+      <input id="todo-draft" name="draft" type="text" [(ngModel)]="draft" />
+      <button type="submit" [disabled]="!draft.trim()">添加</button>
+    </div>
+  </form>
+
+  @if (todos().length) {
+    <ul>
+      @for (todo of todos(); track todo.id) {
+        <li [class.completed]="todo.completed">
+          <label>
+            <input type="checkbox" [checked]="todo.completed" (change)="toggleTodo(todo.id)" />
+            <span>{{ todo.text }}</span>
+          </label>
+        </li>
+      }
+    </ul>
+  } @else {
+    <p class="empty">还没有待办</p>
+  }
+</section>
